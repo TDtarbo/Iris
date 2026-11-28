@@ -1,0 +1,39 @@
+{
+  "name": "iris-search",
+  "version": "0.1.0",
+  "description": "Local-first semantic file search engine",
+  "type": "module",
+  "bin": {
+    "iris": "./src/cli/index.js"
+  },
+  "scripts": {
+    "dev": "node src/cli/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "better-sqlite3": "^13.2.0",
+    "chalk": "^6.0.1",
+    "commander": "^15.1.0",
+    "fast-glob": "^3.3.3",
+    "mammoth": "^1.13.0",
+    "ora": "^10.0.0",
+    "pdfjs-dist": "^6.5.438",
+    "pino": "^10.4.0",
+    "sqlite-vec": "^0.1.9"
+  },
+  "devDependencies": {
+    "eslint": "^10.15.0",
+    "prettier": "^3.10.1",
+    "vitest": "^5.1.2"
+  }
+}
