@@ -1,4 +1,4 @@
-import { embedText } from "../../embeddings/model.js";
+import { runSearch } from "../../controllers/findController.js";
 
 const registerFindCommand = (program) => {
     program
@@ -6,17 +6,7 @@ const registerFindCommand = (program) => {
         .argument("[query]")
         .description("Find files using a prompt")
         .action(async (query) => {
-            try {
-                const vector = await embedText(query);
-
-                console.log(
-                    `Vector:     ${vector.slice(0,5). join(", ")}`,
-                );
-            } catch (error) {
-                console.error("\nModel initialization failed:");
-                console.error(error.message);
-                process.exitCode = 1;
-            }
+            runSearch(query);
         });
 };
 
