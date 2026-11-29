@@ -9,4 +9,4 @@ const registerInitCommand = (program) => {
     });
 }
 
-export { registerInitCommand }
+export { registerInitCommand };

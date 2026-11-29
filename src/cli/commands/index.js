@@ -12,5 +12,5 @@ const registerIndexCommand = (program) => {
 
 }
 
-export { registerIndexCommand }
+export { registerIndexCommand };
 

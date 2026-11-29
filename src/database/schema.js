@@ -1,4 +1,4 @@
-export function initializeSchema(db) {
+const initializeSchema = (db) => {
   const resetSchema = db.transaction(() => {
     db.exec(`
       DROP TABLE IF EXISTS chunks_fts;
@@ -28,4 +28,6 @@ export function initializeSchema(db) {
   });
 
   resetSchema();
-}
+};
+
+export { initializeSchema };

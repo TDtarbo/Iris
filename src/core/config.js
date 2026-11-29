@@ -1,7 +1,7 @@
 import os from "node:os";
 import path from "node:path";
 
-export function getConfig() {
+const getConfig = () => {
   const dataHome =
     process.env.XDG_DATA_HOME ||
     path.join(os.homedir(), ".local", "share");
@@ -14,4 +14,6 @@ export function getConfig() {
     modelDir: path.join(appDir, "models"),
     configPath: path.join(appDir, "config.json")
   };
-}
+};
+
+export { getConfig };
