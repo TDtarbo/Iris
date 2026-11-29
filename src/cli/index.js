@@ -4,8 +4,8 @@ import { Command } from "commander";
 
 import { registerInitCommand } from "./commands/init.js";
 import { registerStatsCommand } from "./commands/stats.js";
-import { registerModelCommand } from "./commands/model.js";
 import { registerTestCommand  } from "./commands/test.js"
+import { registerFindCommand } from "./commands/find.js";
 
 const program = new Command();
 
@@ -16,7 +16,7 @@ program
 
 registerInitCommand(program);
 registerStatsCommand(program);
-registerModelCommand(program);
 registerTestCommand(program);
+registerFindCommand(program);
 
 program.parse();

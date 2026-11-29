@@ -1,4 +1,4 @@
-
+import { getConfig } from "../core/config.js";
 import { pipeline, env } from "@huggingface/transformers";
 
 const MODEL_ID = "Xenova/all-MiniLM-L6-v2";
@@ -6,48 +6,46 @@ const MODEL_ID = "Xenova/all-MiniLM-L6-v2";
 let extractor = null;
 let loadingPromise = null;
 
-export async function loadEmbeddingModel(modelDir) {
-  if (extractor) {
-    return extractor;
-  }
+import fs from "node:fs";
 
-  if (loadingPromise) {
-    return loadingPromise;
-  }
+export async function loadEmbeddingModel() {
 
-  env.cacheDir = modelDir;
+    const config = getConfig();
+    
+    if (extractor) return extractor;
 
-  loadingPromise = pipeline(
-    "feature-extraction",
-    MODEL_ID,
-    {
-      dtype: "q8"
+    if (loadingPromise) return loadingPromise;
+
+    fs.mkdirSync(config.modelDir, { recursive: true });
+
+    env.cacheDir = config.modelDir;
+
+    console.log("\nLoading IRIS embedding model...");
+
+    loadingPromise = pipeline("feature-extraction", MODEL_ID, {
+        dtype: "q8",
+    });
+
+    try {
+        extractor = await loadingPromise;
+        return extractor;
+    } catch (error) {
+        loadingPromise = null;
+        throw error;
     }
-  );
-
-  try {
-    extractor = await loadingPromise;
-    return extractor;
-  } catch (error) {
-    loadingPromise = null;
-    throw error;
-  }
 }
 
-export async function embedText(text, modelDir) {
-  if (typeof text !== "string" || !text.trim()) {
-    throw new Error("Text cannot be empty");
-  }
+export async function embedText(text) {
+    if (typeof text !== "string" || !text.trim()) {
+        throw new Error("Text cannot be empty");
+    }
 
-  const model = await loadEmbeddingModel(modelDir);
+    const model = await loadEmbeddingModel();
 
-  const output = await model(text, {
-    pooling: "mean",
-    normalize: true
-  });
+    const output = await model(text, {
+        pooling: "mean",
+        normalize: true,
+    });
 
-  return new Float32Array(output.data);
+    return new Float32Array(output.data);
 }
-
-export const EMBEDDING_DIMENSIONS = 384;
-export const EMBEDDING_MODEL = MODEL_ID;
