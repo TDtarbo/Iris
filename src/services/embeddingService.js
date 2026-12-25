@@ -34,8 +34,6 @@ const loadEmbeddingModel = async () => {
 };
 
 const embedText = async (text) => {
-   
-
     const model = await loadEmbeddingModel();
 
     const output = await model(text, {
@@ -51,8 +49,7 @@ const getTokenCount = async (text) => {
         throw new Error("Text cannot be empty");
     }
 
-    const model = await loadEmbeddingModel()
-
+    const model = await loadEmbeddingModel();
 
     const tokens = await model.tokenizer(text, {
         truncation: false,
@@ -62,9 +59,8 @@ const getTokenCount = async (text) => {
 };
 
 const chunkText = async (text, chunkSize = 200, overlap = 30) => {
-
-    if(isEmptyText(text)) {
-        return
+    if (isEmptyText(text)) {
+        return;
     }
 
     const model = await loadEmbeddingModel();
@@ -84,10 +80,9 @@ const chunkText = async (text, chunkSize = 200, overlap = 30) => {
 
         if (chunkTokens.length === 0) break;
 
-        const decoded = await model.tokenizer.decode(
-            chunkTokens,
-            { skip_special_tokens: true }
-        );
+        const decoded = await model.tokenizer.decode(chunkTokens, {
+            skip_special_tokens: true,
+        });
 
         chunks.push(decoded);
 
@@ -95,6 +90,6 @@ const chunkText = async (text, chunkSize = 200, overlap = 30) => {
     }
 
     return chunks;
-}
+};
 
 export { embedText, getTokenCount, chunkText };

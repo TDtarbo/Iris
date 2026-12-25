@@ -1,10 +1,10 @@
 import { withDatabase } from "../core/withDatabase.js";
-import { getStats } from "../models/statsModel.js";
+import { getStatus } from "../models/statusModel.js";
 import { printLines } from "../views/terminalView.js";
 
 const runStatus = () => {
 
-    const result = withDatabase(getStats);
+    const result = withDatabase(getStatus);
 
     printLines([
         `chunks: ${result.chunks}`,

@@ -10,4 +10,4 @@ const registerFindCommand = (program) => {
         });
 };
 
-export { registerFindCommand };
+export { registerFindCommand }; 

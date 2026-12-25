@@ -1,15 +1,14 @@
 const initializeSchema = (db) => {
   const resetSchema = db.transaction(() => {
     db.exec(`
-      DROP TABLE IF EXISTS chunks_fts;
       DROP TABLE IF EXISTS chunks_vec;
       DROP TABLE IF EXISTS chunks;
       DROP TABLE IF EXISTS files;
-      DROP TABLE IF EXISTS collections;
 
     CREATE TABLE IF NOT EXISTS files (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-      path TEXT NOT NULL UNIQUE
+      path TEXT NOT NULL UNIQUE,
+      hash TEXT NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS chunks (
